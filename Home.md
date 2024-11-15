@@ -196,3 +196,129 @@ public interface IBaseService<TEntity> where TEntity : Entity
         where TOutputModel : class;
 }
 ```
+
+### Camada Infra.Data
+
+Responsável pela conexão e operação com o banco de dados, no caso o MariaDB.
+
+Nesta camada vamos criar três diretórios chamados _Context/_, _Mapping/_ e _Repository/_.
+
+- **Context**: armazenará a classe de contexto, responsável por conectar a aplicação ao banco de dados e por fazer o mapeamento das tabelas do banco de dados nas entidades.
+
+- **Mapping**: Responsável pelo mapeamento, customizado, de entidades para o banco de dados. Podendo especificar o nome da tabela, campos, tipo de cada campo, etc.
+
+- **Repository**: Responsável por realizar operações no banco de dados (CRUD).
+
+### Camada Service
+
+É nesta camada que disponibilizaremos todas as regras de negócio e validações necessárias.
+
+Assim, vamos criar dois diretórios, uma chamada de _Services/_, a qual ficará os serviços contendo as regras de negócio, e uma chamada _Validators/_, onde ficará as validações das nossas entidades de domínio.
+
+- **Validators**: Aqui criamos uma classe chamada CustomerValidator. Esta classe conterá as validações necessárias referente a nossa entidade de domínio Customer. Para isso, utilizamos os recursos do pacote FluentValidation.
+
+- **Services**: Aqui criamos uma classe chamada BaseService.
+
+  Sobre a classe BaseService, utilizamos uma classe, também, genérica, para executar as nossas regras de negócio. Como falado anteriormente, sobre a interface IBaseService, essa classe irá receber alguns Generics referente ao recebimento de dados (via objeto) da request, retorno de algum dado (via objeto) via response e validação da entidade de domínio.
+
+### Camada API
+
+Esta é a porta de entrada da nossa aplicação. Nesta camada, encontraremos Controllers/, Models/ e services/ para efetuar as chamadas da nossa API.
+
+Sendo assim, dentro do diretório Controllers/, criaremos uma classe chamada CustomerController.
+
+### Comandos Úteis
+
+Para adicionar e executar uma nova migração:
+
+```Bash
+dotnet ef migrations add Migration0001 --project ./AvoanteDigital.Domain.Infra.Data/
+```
+
+```Bash
+dotnet ef database update --project ./AvoanteDigital.Domain.Infra.Data/
+```
+
+Para executar o projeto:
+
+```Bash
+dotnet run --project ./AvoanteDigital.Domain.Api/
+```
+
+## Padrão de Commit
+
+Padrão de comentários Git a ser utilizado a partir do dia 15/11/2024 neste projeto.
+
+- Para qualquer tipo de criação ou alteração de códigos de teste:
+
+```Bash
+git commit -m "test: add test for create product automation"
+```
+
+- Para adesão de novas funcionalidades:
+
+```Bash
+git commit -m "feat: implement tracking product service"
+```
+
+- Para refatoração de código:
+
+```Bash
+git commit -m "refactor: change return log pattern"
+```
+
+- Para alteração de estilo. Empregado quando há mudanças de formatação e estilo do código que não alteram o sistema de nenhuma forma:
+
+```Bash
+git commit -m "style: change function param for objects"
+```
+
+- Para correção de bugs:
+
+```Bash
+git commit -m "fix: remove getPayment() wrong attribute"
+```
+
+- Para indicar mudanças no projeto que não afetem o sistema ou arquivos de testes. São mudanças de desenvolvimento. Exemplo: Mudar regras do eslint, adicionar prettier, adicionar mais extensões de arquivos ao .gitignore:
+
+```Bash
+git commit -m "chore: add no-undef rule in eslintrc.json"
+```
+
+- Para documentação:
+
+```Bash
+git commit -m "docs: add technologies list in readme"
+```
+
+- Para indicar mudanças que afetam o processo de build do projeto ou dependências externas.
+
+```Bash
+git commit -m "build: remove moment.js dependency"
+```
+
+- Para indicar uma alteração que melhorou a performance do sistema.
+
+```Bash
+git commit -m "perf: change looping for parallel execution"
+```
+
+- Para mudanças nos arquivos de configuração de CI.
+
+```Bash
+git commit -m ""
+```
+
+- Para indicar a reverão de um commit anterior.
+
+```Bash
+git commit -m "revert: back to a215868 commit"
+```
+
+## Bibliografia
+
+[Conventional Commits Pattern](https://medium.com/linkapi-solutions/conventional-commits-pattern-3778d1a1e657)
+
+[Começando com .NET Core, com Arquitetura em Camadas](https://alexalvess.medium.com/criando-uma-api-em-net-core-baseado-na-arquitetura-ddd-2c6a409c686)
+
+[Uma arquitetura, em .Net Core, baseada nos princípios do DDD](https://github.com/alexalvess/layer-architecture/wiki/Uma-arquitetura,-em-.Net-Core,-baseada-nos-princ%C3%ADpios-do-DDD)
